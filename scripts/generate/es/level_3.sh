@@ -1,0 +1,12 @@
+python3 generator.py --output_file="./benchmark/es/level_3.jsonl" \
+                    --requests_per_min=60 \
+                    --no_of_entries=300 \
+                    --n_processors=10 \
+                    --difficulty=3 \
+                    --seed_dataset="MEX" \
+                    --seed_dataset_link="data/es/300_profiles.csv" \
+                    --sample_features=5 \
+                    --sample_identifiers=1 \
+                    --llm="chatgpt" \
+                    --scenario="random" \
+                    --target_language="Spanish"

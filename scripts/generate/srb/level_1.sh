@@ -1,0 +1,12 @@
+python3 generator.py --output_file="./benchmark/srb/level_1.jsonl" \
+                    --requests_per_min=60 \
+                    --no_of_entries=300 \
+                    --n_processors=10 \
+                    --difficulty=1 \
+                    --seed_dataset="SRB" \
+                    --seed_dataset_link="data/srb/300_profiles.csv" \
+                    --sample_features=5 \
+                    --sample_identifiers=1 \
+                    --llm="chatgpt" \
+                    --scenario="random" \
+                    --target_language="Serbian"
