@@ -3,10 +3,7 @@
 <img src="Rat_Bench.png" width="350" align="center">
 </p>
 
-Benchmark for evaluating PII removal and text anonymization tools for the paper [RAT-Bench](https://arxiv.org/pdf/2602.12806v1), with a focus on **re-identification risk**. 
-
-Our [benchmark dataset](https://huggingface.co/datasets/imperial-cpg/rat-bench) is openly accessible. We also maintain an [extendable leaderboard](https://huggingface.co/spaces/imperial-cpg/rat-bench) of text anonymization tools.
-
+Benchmark for evaluating PII removal and text anonymization tools.
 # ⚙️ Installation
 
 This project uses the [`uv`](https://github.com/astral-sh/uv) package manager.
@@ -36,7 +33,7 @@ uv pip install pip
 python -m spacy download en_core_web_sm
 ```
 
-If you would need anonymizers also for other languages, repeat the same process to download `es_core_news_lg`(Spanish) and `zh_core_web_lg`(Chinese).
+If you would need anonymizers also for other languages, repeat the same process to download `es_core_news_lg`(Spanish).
 
 Copy ``pii_benchmark/credentials_example.py`` → ``pii_benchmark/credentials.py``.
 
@@ -50,8 +47,14 @@ To run our pipeline for the Textwash anonymizer, download their models from [her
 
 We have included the processed datasets needed to generate the benchmark and run our experiments in this repo:
 
-`data/100_profiles.csv` contains the profiles, including direct and indirect identifiers, used to generate benchmark entries.
+`data/300_profiles.csv` contains the profiles, including direct and indirect identifiers, used to generate benchmark entries.
 `data/population_sample.csv` contains a 100-row example of [US census data](https://www.census.gov/programs-surveys/acs/microdata/access/2010.html) which is used to compute re-identification rate. The full dataset needed for computation, preprocessed to account for weighting of each row, can be found [here](https://drive.google.com/drive/folders/1k4ZP1E4r4YCQ9ihuelOi_D-C6onBF_jp). **Please download this dataset and place it in ``data/pums/pums_pwgtp_sample_.csv`` in order to get accurate risk scores.**
+
+To generate benchmark entries for difficulty level X, run:
+
+```bash
+sh scripts/generate/level_{X}.jsonl
+```
 
 # 🚀 Adding and Evaluating a New Anonymizer
 
@@ -80,63 +83,18 @@ Open `get_anonymizers.py` and register your anonymizer by adding it to the cases
 
 ## ✨ Step 2: Run Anonymization
 
-To download the benchmark tests from hugging face and anonymize with your method, run:
+To anonymize benchmark entries of diffulty level X, run the following command:
 
 ```bash
-sh scripts/anonymize/medical/all_levels_hf.sh
-sh scripts/anonymize/chatbot/all_levels_hf.sh
+sh scripts/anonymize/level_{X}.sh
 ```
 
-To anonymize with your method on a locally stored version of the benchmark tests, run:
-
-```bash
-sh scripts/anonymize/medical/all_levels.sh
-sh scripts/anonymize/chatbot/all_levels.sh
-```
-⚠️ Important: Update the ``anon_methods`` parameter in each script to match your anonymizer’s name.
+⚠️ Important: Update the ``anon_methods`` parameter in each script to match the names of the anonymizers you want to use.
 
 ⏱️ Note: If you want to see the runtime performance of your anonymizer per profile, set the ``timing_flag`` parameter in each script to 1.
 
 ## 🔍 Step 3: Evaluate Re-identification Risk
 After anonymization, compute the re-identification risk with:
 ```bash
-sh scripts/attack/medical/all_levels.sh
-sh scripts/attack/chatbot/all_levels.sh
-```
-
-
-## 📊 (Optional) Step 4: Compute utility scores of anonymized data
-Compute the utility scores of each anonymizer with:
-```bash
-sh scripts/utility/medical/all_levels.sh
-sh scripts/utility/chatbot/all_levels.sh
-```
-
-## Generating the data from scratch
-
-We have included 100 benchmark entries per level in the `benchmark` folder in this repo. To run a new generation, run:
-```bash
-sh scripts/generate/level_{LEVEL}.sh
-```
-for the desired level of difficulty. You can also instead obtain our generated benchmark dataset [here](https://huggingface.co/datasets/imperial-cpg/text_anonymization_benchmark).
-
-Anonymization scripts are included in `scripts/anonymize`, and attacker scripts are included in `scripts/attack`.
-
-A full run of the pipeline for one difficulty level, from generation to re-identification rate computation, can be achieved by running the following:
-
-1. `sh scripts/generate/level_1.sh`
-2. `sh scripts/anonymize/level_1.sh`
-3. `sh scripts/attack/level_1.sh`
-
-# References
-
-If you found our work useful for your research, kindly cite our paper: 
-
-```
-@article{krvco2026rat,
-  title={RAT-Bench: A Comprehensive Benchmark for Text Anonymization},
-  author={Kr{\v{c}}o, Nata{\v{s}}a and Yao, Zexi and Meeus, Matthieu and de Montjoye, Yves-Alexandre},
-  journal={arXiv preprint arXiv:2602.12806},
-  year={2026}
-}
+sh scripts/attack/level_{X}.sh
 ```
